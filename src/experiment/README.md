@@ -10,6 +10,7 @@ Ready:
 ```
 export DEEPSEEK_API_KEY="sk-4~"
 export OPENAI_API_KEY="sk~"
+export ANTHROPIC_API_KEY="sk-ant~"
 ```
 ## Structure
 
@@ -22,6 +23,7 @@ src/experiment/
 │   ├── baselineRunner.ts    # Baseline experiment runner
 │   ├── opencodeRunner.ts    # OpenCode experiment runner
 │   ├── opencodeManager.ts   # OpenCode SDK manager
+│   ├── claudeCodeRunner.ts  # Claude Code experiment runner
 │   └── claudeCodeRouter.ts  # Claude Code Router manager
 ├── generators/
 │   ├── baselineGenerator.ts # Baseline test generator
@@ -70,10 +72,10 @@ npm run experiment -- --type baseline --task-list /path/to/taskList.json --proje
 # OpenCode experiment
 npm run experiment -- --type opencode --task-list /path/to/taskList.json --project-root /path/to/project --model gpt-4 --provider openai
 
-# Claude Code experiment (requires Anthropic provider and Claude model)
-npm run experiment -- --type claudecode --task-list /LSPRAG/experiments/config/black-taskList.json --project-root /LSPRAG/experiments/projects/black --model ark-code-latest --provider anthropic
+# Claude Code experiment
+npm run experiment -- --type claudecode --task-list /LSPRAG/experiments/config/black-taskList.json --project-root /LSPRAG/experiments/projects/black --model claude-3-5-sonnet-20241022 --provider claude
 
-npm run experiment -- --type opencode --task-list /LSPRAG/experiments/config/mimesis-robust-sample100.json --project-root /LSPRAG/experiments/projects/mimesis --model deepseek-chat --provider deepseek
+npm run experiment -- --type opencode --task-list /LSPRAG/experiments/config/tornado-taskList.json --project-root /LSPRAG/experiments/projects/tornado --model deepseek-chat --provider deepseek
 ```
 
 ### Advanced Usage
@@ -117,20 +119,20 @@ npm run experiment -- \
 
 ### Required
 - `--type`: Experiment type (`baseline`, `opencode`, or `claudecode`)
-  - **Note**: `claudecode` type requires `--provider anthropic` and a Claude model (model name must start with `claude-`)
+  - **Note**: for `claudecode`, provider aliases are normalized (`claude` -> `anthropic`), and `deepseek` is also supported through the Anthropic-compatible endpoint path in `cli.ts`.
 - `--task-list`: Path to task list JSON file
 - `--project-root`: Path to project root directory
 - `--model`: Model name (e.g., `gpt-4`, `deepseek-chat`, `claude-3-5-sonnet`)
-- `--provider`: Provider name (e.g., `openai`, `deepseek`, `anthropic`)
+- `--provider`: Provider name (e.g., `openai`, `deepseek`, `anthropic`, `claude`)
 
 ### Optional
 - `--output-dir`: Output directory (default: `./{type}-tests/{model}/{timestamp}`)
 - `--output-name`: Directory name under default output path (alias: `--experiment-name`; ignored if `--output-dir` is set)
 - `--parallel`: Use parallel execution (default: `true`)
 - `--concurrency`: Concurrency level (default: `4`, aliases: `--parallelCount`, `--parallel-count`)
-- `--max-retries`: Retry failed tasks up to N times (default: `0`)
+- `--max-retries`: Retry failed tasks up to N times (default: `5`)
 - `--continuous`: Rerun only failed tasks from an existing `experiment_summary.json` (requires `--output-dir`)
-- auto-continuous: without `--continuous`, a normal run automatically performs one failed-task rerun when the preliminary pass ends with failures
+- `auto-continuous`: without `--continuous`, a normal run automatically performs one failed-task rerun when the preliminary pass ends with failures
 - `--focus`: Focus on a specific taskName or taskKey (comma-separated)
 - `--prompt-template`: Prompt template mode (`cfg` or `default`)
 - `--task-limit`: Limit number of tasks to run (e.g., `1` to run a single task)

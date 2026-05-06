@@ -148,7 +148,7 @@ For each test case:
 The workflow accepts an options object similar to `runPipeline`:
 
 - `language`: Language of tests (default: 'python')
-- `pythonExe`: Python executable path (default: process.execPath)
+- `pythonExe`: Python executable path (default: `process.execPath`; in practice you should pass an explicit Python interpreter path)
 - `jobs`: Number of parallel jobs (default: 16)
 - `timeoutSec`: Timeout per test in seconds (default: 30)
 - `pythonpath`: Array of paths to add to PYTHONPATH
@@ -186,7 +186,7 @@ The workflow handles:
 
 ## Limitations
 
-- Currently supports Python and Go tests
+- Currently supports Python and Java tests in this workflow
 - Maximum 3 retry attempts per test
 - Requires examination_results.json format
 - LLM responses must contain valid code in markdown blocks

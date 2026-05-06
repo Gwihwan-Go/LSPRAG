@@ -12,7 +12,7 @@ Large language models can generate unit tests with assertions, but many assertio
 
 The codebase combines VS Code / Language Server based program analysis with experiment runners and execution pipelines. Most large-scale workflows are implemented as VS Code extension tests so they can reuse live language-server features in batch mode.
 
-Important note: the paper/tool name is **CorAssert**, but the current artifact still contains legacy internal names from earlier development, including `/LSPRAG`, `lsprag-workspace`, and `--testType=lsprag`. These legacy names are part of the current implementation, so the commands in this README use them exactly as required by the code.
+**Naming Note (for reproducibility).** This artifact implements **CorAssert**. Some identifiers in the current codebase still use legacy internal names (for example, `/LSPRAG`, `lsprag-workspace`, and `--testType=lsprag`). These are naming artifacts only; they refer to the same method. The commands below keep these exact names because they are required by the current implementation.
 
 Key directories:
 
@@ -101,6 +101,8 @@ For Python projects, the current code expects fixed project locations and conda 
 - `sanic` -> workspace: `/LSPRAG/experiments/projects/sanic`, env: `sanic`
 
 Below are self-contained setup commands for the projects currently used in the paper workflow.
+
+`tqdm` is still part of the fixed-name mapping and curated task lists, but this README does not include a full pinned setup block for it.
 
 **black**
 
@@ -218,6 +220,8 @@ The curated task lists already included in this repository are:
 - `/LSPRAG/experiments/config/dataclass-json-robust-final.json`
 - `/LSPRAG/experiments/config/sanic-robust-final.json`
 - `/LSPRAG/experiments/config/tqdm-robust-final.json`
+
+The `dataclass-json-robust-final.json` filename is a legacy naming artifact; it corresponds to the `dataclasses-json` project setup above.
 
 #### 2.2 Build the Repository Map and Extract Symbols
 
